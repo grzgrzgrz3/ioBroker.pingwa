@@ -58,8 +58,9 @@ class FakePingwa {
     }
 
     async stop() {
+        const closed = new Promise(resolve => this.server.close(resolve));
         this.server.closeAllConnections();
-        await new Promise(resolve => this.server.close(resolve));
+        await closed;
     }
 
     now() {

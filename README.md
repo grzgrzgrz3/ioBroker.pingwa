@@ -75,6 +75,10 @@ WhatsApp is a trademark of Meta. This adapter and pingwa are not made or endorse
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (grzgrzgrz3) Fixed: the menu buttons did not end when the instance stopped right after the last button was removed
+
 ### 0.0.1 (2026-12-26)
 
 - (grzgrzgrz3) First version: connect with one message, send texts and pictures, questions with buttons, menu buttons, guests, Blockly blocks
