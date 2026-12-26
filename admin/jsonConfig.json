@@ -1,0 +1,496 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "connect": {
+            "type": "panel",
+            "label": "tab_connect",
+            "items": {
+                "_limitsTitle": {
+                    "type": "header",
+                    "text": "limits_title",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_limits": {
+                    "type": "staticText",
+                    "text": "limits_text",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_prices": {
+                    "type": "staticLink",
+                    "label": "prices",
+                    "href": "https://pingwa.dev/pricing",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_connectTitle": {
+                    "type": "header",
+                    "text": "connect_title",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_connectText": {
+                    "type": "staticText",
+                    "text": "connect_text",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_qr": {
+                    "type": "qrCodeSendTo",
+                    "command": "connectQr",
+                    "sendFirstByClick": "show_qr",
+                    "size": 200,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6,
+                    "style": {
+                        "border": "1px solid",
+                        "borderRadius": 4,
+                        "padding": 8
+                    }
+                },
+                "_open": {
+                    "type": "sendTo",
+                    "command": "connectLink",
+                    "label": "open_whatsapp",
+                    "openUrl": true,
+                    "variant": "contained",
+                    "color": "primary",
+                    "timeout": 20000,
+                    "showProcess": true,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "_status": {
+                    "type": "state",
+                    "oid": "info.status",
+                    "label": "connection_status",
+                    "control": "text",
+                    "controlled": false,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_phone": {
+                    "type": "state",
+                    "oid": "info.phone",
+                    "label": "phone",
+                    "control": "text",
+                    "controlled": false,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_plan": {
+                    "type": "state",
+                    "oid": "info.plan",
+                    "label": "plan",
+                    "control": "text",
+                    "controlled": false,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_left": {
+                    "type": "state",
+                    "oid": "info.messagesLeft",
+                    "label": "messages_left",
+                    "control": "text",
+                    "controlled": false,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_keyTitle": {
+                    "type": "header",
+                    "text": "have_key",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "apiKey": {
+                    "type": "password",
+                    "label": "api_key",
+                    "help": "api_key_help",
+                    "visible": true,
+                    "maxLength": 200,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "defaultRecipient": {
+                    "type": "selectSendTo",
+                    "command": "recipientOptions",
+                    "label": "default_recipient",
+                    "help": "default_recipient_help",
+                    "manual": true,
+                    "default": "me",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
+        },
+        "buttons": {
+            "type": "panel",
+            "label": "tab_buttons",
+            "items": {
+                "_buttonsText": {
+                    "type": "staticText",
+                    "text": "buttons_text",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "buttons": {
+                    "type": "table",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "useCardFor": [
+                        "xs",
+                        "sm"
+                    ],
+                    "titleAttribute": "label",
+                    "items": [
+                        {
+                            "type": "text",
+                            "attr": "label",
+                            "title": "col_label",
+                            "width": "18%",
+                            "maxLength": 20,
+                            "default": ""
+                        },
+                        {
+                            "type": "objectId",
+                            "attr": "state",
+                            "title": "col_state",
+                            "width": "28%",
+                            "default": ""
+                        },
+                        {
+                            "type": "text",
+                            "attr": "value",
+                            "title": "col_value",
+                            "width": "12%",
+                            "default": "true"
+                        },
+                        {
+                            "type": "text",
+                            "attr": "reply",
+                            "title": "col_reply",
+                            "width": "20%",
+                            "maxLength": 200,
+                            "default": ""
+                        },
+                        {
+                            "type": "checkbox",
+                            "attr": "confirm",
+                            "title": "col_confirm",
+                            "width": "10%",
+                            "default": false
+                        },
+                        {
+                            "type": "checkbox",
+                            "attr": "script",
+                            "title": "col_script",
+                            "width": "12%",
+                            "default": false
+                        }
+                    ]
+                },
+                "_buttonsScript": {
+                    "type": "staticText",
+                    "text": "buttons_script",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                }
+            }
+        },
+        "guests": {
+            "type": "panel",
+            "label": "tab_guests",
+            "items": {
+                "_guestsText": {
+                    "type": "staticText",
+                    "text": "guests_text",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_guestsNow": {
+                    "type": "state",
+                    "oid": "info.guests",
+                    "label": "guests_now",
+                    "control": "text",
+                    "controlled": false,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_guestName": {
+                    "type": "text",
+                    "label": "guest_name",
+                    "doNotSave": true,
+                    "maxLength": 64,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_guestDays": {
+                    "type": "number",
+                    "label": "guest_days",
+                    "doNotSave": true,
+                    "min": 1,
+                    "max": 365,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_guestButtons": {
+                    "type": "selectSendTo",
+                    "command": "buttonOptions",
+                    "label": "guest_buttons",
+                    "multiple": true,
+                    "doNotSave": true,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "_invite": {
+                    "type": "sendTo",
+                    "command": "inviteGuest",
+                    "label": "invite_guest",
+                    "variant": "contained",
+                    "color": "primary",
+                    "timeout": 20000,
+                    "showProcess": true,
+                    "newLine": true,
+                    "jsonData": "{\"name\": ${JSON.stringify(data._guestName || \"\")}, \"days\": ${JSON.stringify(data._guestDays || 7)}, \"buttons\": ${JSON.stringify(data._guestButtons || [])}}",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "_guestRemove": {
+                    "type": "selectSendTo",
+                    "command": "guestOptions",
+                    "label": "guest_remove",
+                    "doNotSave": true,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "_remove": {
+                    "type": "sendTo",
+                    "command": "removeGuest",
+                    "label": "remove_guest",
+                    "variant": "outlined",
+                    "timeout": 20000,
+                    "showProcess": true,
+                    "newLine": true,
+                    "confirm": {
+                        "condition": "true",
+                        "text": "remove_guest_confirm",
+                        "type": "warning"
+                    },
+                    "jsonData": "{\"guest\": ${JSON.stringify(data._guestRemove || \"\")}}",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
+        },
+        "help": {
+            "type": "panel",
+            "label": "tab_help",
+            "items": {
+                "_moveTitle": {
+                    "type": "header",
+                    "text": "help_move",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_move": {
+                    "type": "staticText",
+                    "text": "help_move_text",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_moveCode": {
+                    "type": "staticText",
+                    "text": "sendTo('whatsapp-cmb.0', 'send', { text: 'Test', phone: '+49…' });\nsendTo('pingwa.0', 'send', { text: 'Test', phone: '+49…' });",
+                    "noTranslation": true,
+                    "newLine": true,
+                    "style": {
+                        "fontFamily": "monospace",
+                        "whiteSpace": "pre-wrap",
+                        "overflowWrap": "anywhere",
+                        "fontSize": 13
+                    },
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_sendTitle": {
+                    "type": "header",
+                    "text": "help_send",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_sendCode": {
+                    "type": "staticText",
+                    "text": "sendTo('pingwa.0', 'send', { text: 'Test', recipient: 'team', file: 'iobfile://vis-2.0/main/camera.png' });",
+                    "noTranslation": true,
+                    "newLine": true,
+                    "style": {
+                        "fontFamily": "monospace",
+                        "whiteSpace": "pre-wrap",
+                        "overflowWrap": "anywhere",
+                        "fontSize": 13
+                    },
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_askTitle": {
+                    "type": "header",
+                    "text": "help_ask",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_askCode": {
+                    "type": "staticText",
+                    "text": "sendTo('pingwa.0', 'ask', { text: 'Open the garage?', answers: ['Yes', 'No'], timeoutSec: 120 }, { timeout: 130000 }, result => {\n    if (result.index === 0) { setState('…', true); }\n});",
+                    "noTranslation": true,
+                    "newLine": true,
+                    "style": {
+                        "fontFamily": "monospace",
+                        "whiteSpace": "pre-wrap",
+                        "overflowWrap": "anywhere",
+                        "fontSize": 13
+                    },
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_askText": {
+                    "type": "staticText",
+                    "text": "help_ask_text",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                }
+            }
+        }
+    }
+}

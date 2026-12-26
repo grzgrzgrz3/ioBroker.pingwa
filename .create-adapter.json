@@ -1,0 +1,45 @@
+{
+    "cli": true,
+    "target": "directory",
+    "adapterName": "pingwa",
+    "title": "pingwa",
+    "description": "WhatsApp messages, questions with buttons and control from WhatsApp",
+    "keywords": [
+        "whatsapp",
+        "notification",
+        "messenger",
+        "buttons",
+        "pingwa"
+    ],
+    "expert": "yes",
+    "features": [
+        "adapter"
+    ],
+    "adminFeatures": [],
+    "type": "messaging",
+    "startMode": "daemon",
+    "connectionType": "cloud",
+    "dataSource": "push",
+    "connectionIndicator": "yes",
+    "language": "JavaScript",
+    "nodeVersion": "22",
+    "adminUi": "json",
+    "tools": [
+        "ESLint",
+        "type checking"
+    ],
+    "eslintConfig": "official",
+    "releaseScript": "yes",
+    "devServer": "no",
+    "indentation": "Space (4)",
+    "quotes": "single",
+    "authorName": "Grzegorz Grzywacz",
+    "authorGithub": "grzgrzgrz3",
+    "authorEmail": "grzgrzgrz3@gmail.com",
+    "gitRemoteProtocol": "HTTPS",
+    "gitCommit": "no",
+    "defaultBranch": "main",
+    "license": "MIT License",
+    "dependabot": "yes",
+    "creatorVersion": "4.3.0"
+}

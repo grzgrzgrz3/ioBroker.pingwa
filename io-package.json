@@ -1,0 +1,554 @@
+{
+    "common": {
+        "name": "pingwa",
+        "version": "0.0.1",
+        "news": {
+            "0.0.1": {
+                "en": "initial release",
+                "de": "Erstveröffentlichung",
+                "ru": "Начальная версия",
+                "pt": "lançamento inicial",
+                "nl": "Eerste uitgave",
+                "fr": "Première version",
+                "it": "Versione iniziale",
+                "es": "Versión inicial",
+                "pl": "Pierwsze wydanie",
+                "uk": "Початкова версія",
+                "zh-cn": "首次出版"
+            }
+        },
+        "titleLang": {
+            "en": "pingwa",
+            "de": "pingwa",
+            "ru": "pingwa",
+            "pt": "pingwa",
+            "nl": "pingwa",
+            "fr": "pingwa",
+            "it": "pingwa",
+            "es": "pingwa",
+            "pl": "pingwa",
+            "uk": "pingwa",
+            "zh-cn": "pingwa"
+        },
+        "desc": {
+            "en": "Messages and questions with buttons in WhatsApp, and control from WhatsApp, through pingwa",
+            "de": "Nachrichten und Fragen mit Tasten in WhatsApp und Steuerung aus WhatsApp, über pingwa",
+            "ru": "Сообщения и вопросы с кнопками в WhatsApp и управление из WhatsApp через pingwa",
+            "pt": "Mensagens e perguntas com botões no WhatsApp, e controle pelo WhatsApp, através da pingwa",
+            "nl": "Berichten en vragen met knoppen in WhatsApp, en bediening vanuit WhatsApp, via pingwa",
+            "fr": "Messages et questions avec boutons dans WhatsApp, et commande depuis WhatsApp, via pingwa",
+            "it": "Messaggi e domande con pulsanti in WhatsApp, e controllo da WhatsApp, tramite pingwa",
+            "es": "Mensajes y preguntas con botones en WhatsApp, y control desde WhatsApp, a través de pingwa",
+            "pl": "Wiadomości i pytania z przyciskami w WhatsApp oraz sterowanie z WhatsApp, przez pingwa",
+            "uk": "Повідомлення та запитання з кнопками у WhatsApp і керування з WhatsApp через pingwa",
+            "zh-cn": "通过 pingwa 在 WhatsApp 中发送消息和带按钮的问题，并从 WhatsApp 进行控制"
+        },
+        "authors": [
+            "Grzegorz Grzywacz <grzgrzgrz3@gmail.com>"
+        ],
+        "keywords": [
+            "whatsapp",
+            "notification",
+            "messenger",
+            "buttons",
+            "callmebot",
+            "pingwa"
+        ],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "pingwa.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/grzgrzgrz3/ioBroker.pingwa/main/admin/pingwa.png",
+        "readme": "https://github.com/grzgrzgrz3/ioBroker.pingwa/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "mode": "daemon",
+        "type": "messaging",
+        "compact": true,
+        "connectionType": "cloud",
+        "dataSource": "push",
+        "adminUI": {
+            "config": "json"
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=7.2.5"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=8.3.11"
+            }
+        ],
+        "messagebox": true,
+        "supportedMessages": {
+            "custom": true,
+            "help": true,
+            "health": true
+        },
+        "stopTimeout": 3000,
+        "blockly": true
+    },
+    "native": {
+        "apiKey": "",
+        "defaultRecipient": "me",
+        "buttons": []
+    },
+    "objects": [],
+    "instanceObjects": [
+        {
+            "_id": "info",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Information",
+                    "de": "Information"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.connection",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Connected to pingwa",
+                    "de": "Mit pingwa verbunden"
+                },
+                "type": "boolean",
+                "role": "indicator.connected",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.status",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Status",
+                    "de": "Status"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.phone",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "WhatsApp number (masked)",
+                    "de": "WhatsApp-Nummer (verdeckt)"
+                },
+                "type": "string",
+                "role": "text.phone",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.plan",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "pingwa plan",
+                    "de": "pingwa-Tarif"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.messagesLeft",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Messages left this month",
+                    "de": "Übrige Nachrichten in diesem Monat"
+                },
+                "type": "number",
+                "role": "value",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.messagesPerMonth",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Messages per month",
+                    "de": "Nachrichten pro Monat"
+                },
+                "type": "number",
+                "role": "value",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.messagesSent",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Messages sent this month",
+                    "de": "Gesendete Nachrichten in diesem Monat"
+                },
+                "type": "number",
+                "role": "value",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.country",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Country whose message price sets the limit",
+                    "de": "Land, dessen Nachrichtenpreis das Limit bestimmt"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.chatOpen",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Chat open: you wrote in the last 24 hours",
+                    "de": "Chat offen: du hast in den letzten 24 Stunden geschrieben"
+                },
+                "type": "boolean",
+                "role": "indicator",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.limitReached",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Monthly limit reached",
+                    "de": "Monatslimit erreicht"
+                },
+                "type": "boolean",
+                "role": "indicator",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.guests",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Guests",
+                    "de": "Gäste"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "sendMessage",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Send this text to the default recipient",
+                    "de": "Diesen Text an den Standardempfänger senden"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": true
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Last answer to a question",
+                    "de": "Letzte Antwort auf eine Frage"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.text",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Answer",
+                    "de": "Antwort"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.index",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Button: 0, 1 or 2; -1 for a written text",
+                    "de": "Taste: 0, 1 oder 2; -1 bei geschriebenem Text"
+                },
+                "type": "number",
+                "role": "value",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.name",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Name of the question",
+                    "de": "Name der Frage"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.question",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Question",
+                    "de": "Frage"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.from",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Who answered",
+                    "de": "Wer geantwortet hat"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.at",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Time of the answer",
+                    "de": "Zeit der Antwort"
+                },
+                "type": "number",
+                "role": "value.time",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.late",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "No callback got this answer",
+                    "de": "Kein Callback hat diese Antwort erhalten"
+                },
+                "type": "boolean",
+                "role": "indicator",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.json",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Answer as JSON, written last",
+                    "de": "Antwort als JSON, zuletzt geschrieben"
+                },
+                "type": "string",
+                "role": "json",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "answer.missed",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Answer that came more than 10 minutes ago, as JSON",
+                    "de": "Antwort, die vor mehr als 10 Minuten kam, als JSON"
+                },
+                "type": "string",
+                "role": "json",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "received",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Last message from WhatsApp",
+                    "de": "Letzte Nachricht aus WhatsApp"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "received.text",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Text",
+                    "de": "Text"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "received.from",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Who wrote",
+                    "de": "Wer geschrieben hat"
+                },
+                "type": "string",
+                "role": "text",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "received.at",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Time",
+                    "de": "Zeit"
+                },
+                "type": "number",
+                "role": "value.time",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "received.json",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Message as JSON, written last",
+                    "de": "Nachricht als JSON, zuletzt geschrieben"
+                },
+                "type": "string",
+                "role": "json",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "buttons",
+            "type": "folder",
+            "common": {
+                "name": {
+                    "en": "Menu buttons",
+                    "de": "Menütasten"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "buttons.lastTap",
+            "type": "state",
+            "common": {
+                "name": {
+                    "en": "Last tap as JSON",
+                    "de": "Letzter Druck als JSON"
+                },
+                "type": "string",
+                "role": "json",
+                "read": true,
+                "write": false
+            },
+            "native": {}
+        }
+    ],
+    "encryptedNative": [
+        "apiKey"
+    ],
+    "protectedNative": [
+        "apiKey"
+    ]
+}
